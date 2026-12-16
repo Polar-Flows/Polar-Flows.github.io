@@ -170,7 +170,6 @@ section{padding-block:clamp(4rem,8vw,6.5rem)}
 .stack dd{margin:0;color:var(--ink-2);font-size:.95rem;line-height:1.55}
 .also{margin-top:2rem;display:grid;gap:.6rem;color:var(--ink-2)}
 .also b{color:var(--ink);font-weight:550}
-.certs{margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--ink-2);font-size:var(--s-1)}
 
 /* Process */
 .steps{display:grid;gap:0;list-style:none;padding:0;counter-reset:step;border-top:1px solid var(--line)}
@@ -259,7 +258,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 .footer-solo{background:var(--navy-950)}
 .prose th,.prose td{overflow-wrap:anywhere}
 @media (max-width:30rem){.prose table{font-size:.85rem}.prose th,.prose td{padding:.5rem .3rem;hyphens:auto}}
-.stack+.certs{border-top:0;padding-top:0;margin-top:1.25rem}
 
 /* Tabs: all panels share one grid cell, so the area always has the height of the tallest panel (no jumps when switching) */
 .has-tabs .bp-stack{display:grid}
