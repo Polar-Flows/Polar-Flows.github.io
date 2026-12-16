@@ -72,6 +72,7 @@
     const s = 1 + (g.w1 / g.w0 - 1) * e;
     fly.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${s})`;
     root.classList.toggle('logo-docked', p >= 1);
+    root.classList.add('logo-ready'); // CSS keeps the fly logo hidden until it has a real position
   };
 
   onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
@@ -84,8 +85,12 @@
 
   // Geometry is in document coordinates, so this works for deep links / reloads mid-page
   // (no forced scrollTo(0,0) like the current site).
+  // Position right away (the script runs at the end of <body>, and the <img> has width/height,
+  // so layout is known), then re-measure once web fonts and images have settled.
   const init = () => { measure(); update(); };
-  if (document.readyState === 'complete') init(); else window.addEventListener('load', init);
+  init();
+  window.addEventListener('load', init);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(init);
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onResize, { passive: true });
 })();
