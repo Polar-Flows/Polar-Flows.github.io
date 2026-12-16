@@ -1,5 +1,123 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.polarflows.com/</loc></url>
-  <url><loc>https://www.polarflows.com/privacy-policy/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.polarflows.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polarflows.com/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.polarflows.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polarflows.com/"/>
+  </url>
+  <url>
+    <loc>https://www.polarflows.com/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polarflows.com/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.polarflows.com/sv/integritetspolicy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polarflows.com/privacy-policy/"/>
+  </url>
+  <url>
+    <loc>https://www.polarflows.com/services/ai-agents/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polarflows.com/services/ai-agents/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.polarflows.com/sv/tjanster/ai-agenter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polarflows.com/services/ai-agents/"/>
+  </url>
+  <url>
+    <loc>https://www.polarflows.com/services/data-strategy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polarflows.com/services/data-strategy/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.polarflows.com/sv/tjanster/datastrategi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polarflows.com/services/data-strategy/"/>
+  </url>
+  <url>
+    <loc>https://www.polarflows.com/services/data-platform/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polarflows.com/services/data-platform/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.polarflows.com/sv/tjanster/dataplattform/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polarflows.com/services/data-platform/"/>
+  </url>
+  <url>
+    <loc>https://www.polarflows.com/services/migration/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polarflows.com/services/migration/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.polarflows.com/sv/tjanster/migrering/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polarflows.com/services/migration/"/>
+  </url>
+  <url>
+    <loc>https://www.polarflows.com/services/real-time-data/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polarflows.com/services/real-time-data/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.polarflows.com/sv/tjanster/realtidsdata/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polarflows.com/services/real-time-data/"/>
+  </url>
+  <url>
+    <loc>https://www.polarflows.com/services/data-governance/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polarflows.com/services/data-governance/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.polarflows.com/sv/tjanster/data-governance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polarflows.com/services/data-governance/"/>
+  </url>
+  <url>
+    <loc>https://www.polarflows.com/services/cloud-cost/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polarflows.com/services/cloud-cost/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.polarflows.com/sv/tjanster/molnkostnader/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polarflows.com/services/cloud-cost/"/>
+  </url>
+  <url>
+    <loc>https://www.polarflows.com/services/reporting/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polarflows.com/services/reporting/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.polarflows.com/sv/tjanster/rapportering/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polarflows.com/services/reporting/"/>
+  </url>
+  <url>
+    <loc>https://www.polarflows.com/sv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polarflows.com/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.polarflows.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polarflows.com/"/>
+  </url>
+  <url>
+    <loc>https://www.polarflows.com/sv/integritetspolicy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polarflows.com/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.polarflows.com/sv/integritetspolicy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polarflows.com/privacy-policy/"/>
+  </url>
+  <url>
+    <loc>https://www.polarflows.com/sv/tjanster/ai-agenter/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polarflows.com/services/ai-agents/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.polarflows.com/sv/tjanster/ai-agenter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polarflows.com/services/ai-agents/"/>
+  </url>
+  <url>
+    <loc>https://www.polarflows.com/sv/tjanster/datastrategi/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polarflows.com/services/data-strategy/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.polarflows.com/sv/tjanster/datastrategi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polarflows.com/services/data-strategy/"/>
+  </url>
+  <url>
+    <loc>https://www.polarflows.com/sv/tjanster/dataplattform/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polarflows.com/services/data-platform/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.polarflows.com/sv/tjanster/dataplattform/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polarflows.com/services/data-platform/"/>
+  </url>
+  <url>
+    <loc>https://www.polarflows.com/sv/tjanster/migrering/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polarflows.com/services/migration/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.polarflows.com/sv/tjanster/migrering/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polarflows.com/services/migration/"/>
+  </url>
+  <url>
+    <loc>https://www.polarflows.com/sv/tjanster/realtidsdata/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polarflows.com/services/real-time-data/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.polarflows.com/sv/tjanster/realtidsdata/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polarflows.com/services/real-time-data/"/>
+  </url>
+  <url>
+    <loc>https://www.polarflows.com/sv/tjanster/data-governance/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polarflows.com/services/data-governance/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.polarflows.com/sv/tjanster/data-governance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polarflows.com/services/data-governance/"/>
+  </url>
+  <url>
+    <loc>https://www.polarflows.com/sv/tjanster/molnkostnader/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polarflows.com/services/cloud-cost/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.polarflows.com/sv/tjanster/molnkostnader/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polarflows.com/services/cloud-cost/"/>
+  </url>
+  <url>
+    <loc>https://www.polarflows.com/sv/tjanster/rapportering/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polarflows.com/services/reporting/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.polarflows.com/sv/tjanster/rapportering/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polarflows.com/services/reporting/"/>
+  </url>
 </urlset>

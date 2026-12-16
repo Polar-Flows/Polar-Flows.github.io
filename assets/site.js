@@ -1,6 +1,11 @@
-// Progressive enhancement for the page: tabs for the "How we build" blueprints, and the contact form.
-// Without JS: all blueprints are shown stacked, and the form's mailto action still works.
+// Progressive enhancement for the page: tabs for the "How we build" blueprints, the contact form and the
+// language switch. Without JS: all blueprints are shown stacked, and the form's mailto action still works.
+// Texts come from the page (<script id="pf-i18n">, rendered from i18n/<lang>.json), never from this file.
 (() => {
+  let T = {};
+  try { T = JSON.parse(document.getElementById('pf-i18n')?.textContent || '{}'); } catch { /* keep defaults */ }
+  const tr = (key) => T[key] || key;
+
   // ---------- Blueprint tabs (WAI-ARIA tabs pattern) ----------
   const tablist = document.querySelector('.tabs[role="tablist"]');
   if (tablist) {
@@ -89,12 +94,12 @@
       if (data.website) return; // honeypot: silently ignore bots
       if (!endpoint) {
         window.location.href = mailtoHref(data);
-        say('Your email app should open with the message ready to send. If it doesn’t, write to info@polarflows.com.');
+        say(tr('mailto_opened'));
         return;
       }
-      if (Date.now() - loadedAt < 3000) { say('Thanks, your message has been sent. One of us will get back to you soon.', 'ok'); form.reset(); return; } // too fast for a person
+      if (Date.now() - loadedAt < 3000) { say(tr('sent'), 'ok'); form.reset(); return; } // too fast for a person
       button.disabled = true;
-      say('Sending…');
+      say(tr('sending'));
       try {
         const res = await fetch(endpoint, {
           method: 'POST',
@@ -108,12 +113,47 @@
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
         form.elements.t.value = String(loadedAt);
-        say('Thanks, your message has been sent. One of us will get back to you soon.', 'ok');
+        say(tr('sent'), 'ok');
       } catch (err) {
-        say('Sorry, the message could not be sent. Please try again, or', 'err', { href: mailtoHref(data), text: 'send it by email instead' });
+        say(tr('failed'), 'err', { href: mailtoHref(data), text: tr('failed_link') });
       } finally {
         button.disabled = false;
       }
     });
+  }
+
+  // ---------- Language ----------
+  // The switch links to the same page in the other language. On the home page the open section (#team, ...)
+  // carries over, since both languages use the same section ids.
+  const switcher = document.querySelector('a[data-lang-switch]');
+  if (switcher) {
+    switcher.addEventListener('click', () => {
+      try { localStorage.setItem('pf-lang', switcher.hreflang); } catch { /* private mode */ }
+      if (location.hash && !switcher.hash && document.querySelector('[data-logo-slot]')) switcher.hash = location.hash;
+    });
+    // A visitor whose browser prefers the other language (and who hasn't chosen a language here yet) gets a small,
+    // dismissible pointer to it. Never an automatic redirect: people and search engines can always open either page.
+    const alt = T.alt;
+    let chosen = null;
+    try { chosen = localStorage.getItem('pf-lang'); } catch { /* private mode */ }
+    const prefers = (navigator.languages || [navigator.language || '']).slice(0, 1).some((l) => l.toLowerCase().startsWith(alt?.lang || '-'));
+    if (alt && prefers && !chosen) {
+      const box = document.createElement('div');
+      box.className = 'lang-hint';
+      box.lang = alt.lang;
+      box.setAttribute('role', 'region');
+      box.setAttribute('aria-label', alt.text);
+      const p = document.createElement('p');
+      const a = document.createElement('a');
+      a.href = switcher.href; a.hreflang = alt.lang; a.textContent = alt.link;
+      p.append(alt.text, ' ', a);
+      const close = document.createElement('button');
+      close.type = 'button'; close.textContent = '×'; close.setAttribute('aria-label', alt.close);
+      const remember = (value) => { try { localStorage.setItem('pf-lang', value); } catch { /* ignore */ } };
+      a.addEventListener('click', () => remember(alt.lang));
+      close.addEventListener('click', () => { remember(document.documentElement.lang); box.remove(); });
+      box.append(p, close);
+      document.body.append(box);
+    }
   }
 })();

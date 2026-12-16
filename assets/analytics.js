@@ -8,6 +8,10 @@
   const PROD_HOSTS = ['www.polarflows.com', 'polarflows.com'];
   const KEY = 'pf-analytics-consent';
   const live = PROD_HOSTS.includes(location.hostname);
+  // Banner texts come from the page (<script id="pf-i18n">, rendered from i18n/<lang>.json).
+  let T = {};
+  try { T = JSON.parse(document.getElementById('pf-i18n')?.textContent || '{}'); } catch { /* keep defaults */ }
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   let stored = null;
   try { stored = localStorage.getItem(KEY); } catch { /* private mode */ }
@@ -42,13 +46,13 @@
       banner = document.createElement('div');
       banner.className = 'consent';
       banner.setAttribute('role', 'region');
-      banner.setAttribute('aria-label', 'Cookie consent');
+      banner.setAttribute('aria-label', T.consent_aria || 'Cookie consent');
       const privacy = document.querySelector('a[data-privacy]')?.getAttribute('href') || '/privacy-policy/';
       banner.innerHTML = `
-        <p>We use Google Analytics cookies to understand how the site is used. Nothing is used for advertising. <a href="${privacy}">Privacy policy</a></p>
+        <p>${esc(T.consent_text || 'We use Google Analytics cookies to understand how the site is used. Nothing is used for advertising.')} <a href="${esc(privacy)}">${esc(T.consent_privacy || 'Privacy policy')}</a></p>
         <div class="consent-actions">
-          <button type="button" class="btn btn-ghost-dark" data-choice="denied">Decline</button>
-          <button type="button" class="btn btn-primary" data-choice="granted">Accept</button>
+          <button type="button" class="btn btn-ghost-dark" data-choice="denied">${esc(T.consent_decline || 'Decline')}</button>
+          <button type="button" class="btn btn-primary" data-choice="granted">${esc(T.consent_accept || 'Accept')}</button>
         </div>`;
       banner.addEventListener('click', (e) => {
         const b = e.target.closest('[data-choice]');
