@@ -56,6 +56,7 @@
     const endpoint = form.dataset.endpoint;
     const loadedAt = Date.now();
     form.elements.t.value = String(loadedAt);
+    document.querySelectorAll('a[data-topic]').forEach((l) => l.addEventListener('click', () => { form.elements.topic.value = l.dataset.topic; }));
     const mailtoHref = (data) => {
       const subject = `Website enquiry${data.topic ? `: ${data.topic}` : ''}`;
       const body = [data.message, '', '--', `Name: ${data.name}`, `Email: ${data.email}`, data.company && `Company: ${data.company}`]
