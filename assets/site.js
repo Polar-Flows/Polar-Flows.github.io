@@ -11,7 +11,10 @@
         const on = t === tab;
         t.setAttribute('aria-selected', String(on));
         t.tabIndex = on ? 0 : -1;
-        panels[i].hidden = !on;
+        // visibility:hidden (CSS .is-off) keeps every panel in the layout, so the tallest one sets the height;
+        // it also removes inactive panels from the accessibility tree and tab order, like hidden would.
+        panels[i].classList.toggle('is-off', !on);
+        panels[i].setAttribute('aria-hidden', String(!on));
       });
       if (focus) tab.focus();
     };
