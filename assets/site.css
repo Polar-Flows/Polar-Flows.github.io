@@ -269,6 +269,15 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 /* Tabs: all panels share one grid cell, so the area always has the height of the tallest panel (no jumps when switching) */
 .has-tabs .bp-stack{display:grid}
 .has-tabs .bp-stack>.bp{grid-area:1/1}
+/* Same layout on every tab: the title, diagram and text rows each take the height of the tallest tab,
+   so switching tabs never moves the boxes or the text below them. */
+@supports (grid-template-rows:subgrid){
+  .has-tabs .bp-stack{grid-template-rows:auto auto auto}
+  .has-tabs .bp-stack>.bp{grid-area:auto;grid-column:1;grid-row:1/4;display:grid;grid-template-rows:subgrid;row-gap:0}
+  .has-tabs .bp-title,.has-tabs .principles{align-self:start}
+  .has-tabs .flow{align-content:start}
+  @media (min-width:60rem){.has-tabs .flow{grid-template-rows:1fr auto;align-content:stretch}}
+}
 .has-tabs .bp-stack>.bp.is-off{visibility:hidden}
 
 /* Services: every card uses the same row tracks as its neighbours (subgrid), so titles, descriptions,

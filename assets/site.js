@@ -21,6 +21,21 @@
     tablist.hidden = false;
     tablist.closest('section').classList.add('has-tabs');
     panels.forEach((p) => p.setAttribute('tabindex', '0'));
+    // Same box sizes on every tab: box N of each diagram (and the note under it) gets the height of the
+    // tallest box N across all tabs. On wide screens CSS subgrid already does this; on phones, where the
+    // diagram is a vertical list, this keeps the boxes from changing size when the tab changes.
+    const evenBoxes = () => {
+      const groups = [];
+      panels.forEach((p) => [...p.querySelectorAll('.flow > .node, .flow > .guard')].forEach((el, i) => { (groups[i] ||= []).push(el); }));
+      groups.forEach((g) => g.forEach((el) => { el.style.minHeight = ''; }));
+      groups.forEach((g) => { const h = Math.max(...g.map((el) => el.getBoundingClientRect().height)); g.forEach((el) => { el.style.minHeight = `${h}px`; }); });
+    };
+    let evenTimer;
+    const evenSoon = () => { clearTimeout(evenTimer); evenTimer = setTimeout(evenBoxes, 100); };
+    evenBoxes();
+    window.addEventListener('resize', evenSoon);
+    window.addEventListener('load', evenBoxes);
+    if (document.fonts) document.fonts.ready.then(evenBoxes);
     select(tabs[0]);
     tablist.addEventListener('click', (e) => { const t = e.target.closest('[role="tab"]'); if (t) select(t); });
     tablist.addEventListener('keydown', (e) => {
