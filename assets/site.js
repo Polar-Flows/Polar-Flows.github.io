@@ -45,28 +45,60 @@
   }
 
   // ---------- Contact form ----------
-  // Until the Logic App endpoint is hardened (see sites/polarflows/contact-form.md), the form hands the
-  // message to the visitor's email app, pre-filled. Swap send() for a fetch() to the Logic App in the build.
+  // Production: release.py puts the Logic App URL in data-endpoint and the form posts JSON to it
+  // (same payload as the old site, so the Logic App needs no change). The Logic App is rate-limited.
+  // Mockups (no data-endpoint) and any failed request fall back to the visitor's email app.
+  // Without JS the form's mailto action still works.
   const form = document.getElementById('contact-form');
   if (form) {
     const status = form.querySelector('.status');
-    form.elements.t.value = String(Date.now());
-    const send = (data) => {
+    const button = form.querySelector('button[type="submit"]');
+    const endpoint = form.dataset.endpoint;
+    const loadedAt = Date.now();
+    form.elements.t.value = String(loadedAt);
+    const mailtoHref = (data) => {
       const subject = `Website enquiry${data.topic ? `: ${data.topic}` : ''}`;
-      const body = [
-        data.message, '', '--',
-        `Name: ${data.name}`, `Email: ${data.email}`,
-        data.company && `Company: ${data.company}`,
-      ].filter((x) => x !== '' && x !== undefined && x !== null && x !== false).join('\n');
-      window.location.href = `mailto:info@polarflows.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const body = [data.message, '', '--', `Name: ${data.name}`, `Email: ${data.email}`, data.company && `Company: ${data.company}`]
+        .filter((x) => x !== '' && x !== undefined && x !== null && x !== false).join('\n');
+      return `mailto:info@polarflows.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     };
-    form.addEventListener('submit', (e) => {
+    const say = (text, cls, link) => {
+      status.className = 'status' + (cls ? ' ' + cls : '');
+      status.textContent = text;
+      if (link) { const a = document.createElement('a'); a.href = link.href; a.textContent = link.text; status.append(' ', a, '.'); }
+    };
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
       const data = Object.fromEntries(new FormData(form));
       if (data.website) return; // honeypot: silently ignore bots
-      send(data);
-      status.textContent = 'Your email app should open with the message ready to send. If it doesn’t, write to info@polarflows.com.';
+      if (!endpoint) {
+        window.location.href = mailtoHref(data);
+        say('Your email app should open with the message ready to send. If it doesn’t, write to info@polarflows.com.');
+        return;
+      }
+      if (Date.now() - loadedAt < 3000) { say('Thanks, your message has been sent. One of us will get back to you soon.', 'ok'); form.reset(); return; } // too fast for a person
+      button.disabled = true;
+      say('Sending…');
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fullName: data.name.trim(), email: data.email.trim(), company: (data.company || '').trim(),
+            phone: '', service: data.topic || '', message: data.message.trim(),
+            form_secret: 'polarflows123', // legacy field the Logic App may still check; public, not a secret
+          }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        form.elements.t.value = String(loadedAt);
+        say('Thanks, your message has been sent. One of us will get back to you soon.', 'ok');
+      } catch (err) {
+        say('Sorry, the message could not be sent. Please try again, or', 'err', { href: mailtoHref(data), text: 'send it by email instead' });
+      } finally {
+        button.disabled = false;
+      }
     });
   }
 })();
