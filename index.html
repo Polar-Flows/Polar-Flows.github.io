@@ -77,7 +77,7 @@
           <h3>Put AI to work</h3>
           <p>AI assistants and agents that answer from your own documents and data, and take over routine tasks, with the controls of any business system.</p>
           <ul><li>Assistants that answer with sources you can check</li><li>Agents that carry out tasks in your systems, with human approval</li><li>Tested for quality, safety and cost before launch</li></ul>
-          <p class="tags" data-copy="technical">Databricks Mosaic AI · Azure AI Foundry · RAG · MCP</p>
+          <p class="tags" data-copy="technical">Mosaic AI · Microsoft Agent Framework · LangGraph · Azure AI Foundry · RAG · MCP</p>
           <a class="link-arrow" href="#approach" data-tab="agents">Our approach to AI →</a>
         </li>
         <li class="svc">
@@ -90,27 +90,27 @@
           <h3>A data platform that grows with you</h3>
           <p>One secure place for company data that reports, analysts and AI can all rely on.</p>
           <ul><li>Set up securely in your own Azure cloud</li><li>Tested, documented data, ready for reports and AI</li><li>Automated releases, so changes are safe and repeatable</li></ul>
-          <p class="tags" data-copy="technical">Databricks lakehouse · dbt · Infrastructure as code</p>
+          <p class="tags" data-copy="technical">Databricks · Microsoft Fabric · dbt · Terraform · Bicep</p>
           <a class="link-arrow" href="#approach" data-tab="platform">Our approach to platforms →</a>
         </li>
         <li class="svc">
           <h3>Leave legacy systems behind</h3>
           <p>Move off ageing data warehouses and integration tools without disrupting the business, and stop paying for both.</p>
           <ul><li>Planned in stages, quick wins first</li><li>Old and new run side by side until the numbers match</li><li>Old systems switched off, licences cancelled</li></ul>
-          <p class="tags" data-copy="technical">Synapse · SQL Server · on-prem → Databricks or Fabric</p>
+          <p class="tags" data-copy="technical">Synapse · SQL Server · on-prem → Databricks or Fabric · Qlik → Power BI</p>
           <a class="link-arrow" href="#approach" data-tab="migration">Our approach to migration →</a>
         </li>
         <li class="svc">
           <h3>Data that is up to date</h3>
           <p>Decisions based on what is happening now, not on last night's batch.</p>
           <ul><li>Changes from business systems in minutes, not a day later</li><li>Live data for dashboards, apps and AI</li><li>Built to keep running as volumes grow</li></ul>
-          <p class="tags" data-copy="technical">CDC · Kafka · Event Hubs · Structured Streaming</p>
+          <p class="tags" data-copy="technical">CDC · Debezium · Kafka · Flink · Event Hubs · Fabric Real-Time Intelligence</p>
         </li>
         <li class="svc">
           <h3>Stay compliant and in control</h3>
           <p>Know what data you have, who can see it, and be able to show it to an auditor.</p>
           <ul><li>Personal and sensitive data found and protected</li><li>Access by role, not by ad-hoc requests</li><li>Evidence ready for GDPR, DORA and the EU AI Act</li></ul>
-          <p class="tags" data-copy="technical">Unity Catalog · Lineage · Masking</p>
+          <p class="tags" data-copy="technical">Unity Catalog · Microsoft Purview · Immuta · Lineage · Masking</p>
           <a class="link-arrow" href="#approach" data-tab="governance">Our approach to compliance →</a>
         </li>
         <li class="svc">
@@ -124,7 +124,7 @@
           <h3>Reports people trust</h3>
           <p>One version of the numbers, so meetings are about decisions, not about whose spreadsheet is right.</p>
           <ul><li>Power BI reports and dashboards</li><li>Key figures defined once, used everywhere</li><li>Self-service for analysts, with guardrails</li></ul>
-          <p class="tags" data-copy="technical">Power BI · Databricks SQL · Microsoft Fabric</p>
+          <p class="tags" data-copy="technical">Power BI · Tableau · Databricks SQL · Microsoft Fabric</p>
         </li>
       </ul>
     </div>
@@ -246,16 +246,24 @@
         <article class="platform">
           <div class="platform-head"><img class="db" src="assets/logos/databricks-wordmark.webp" alt="Databricks" width="720" height="114" loading="lazy"><span class="badge">Official partner</span></div>
           <p>Data platforms, access control, live data and AI built on Databricks, as an official partner.</p>
-          <p class="tags" data-copy="technical">Delta Lake · Unity Catalog · Workflows · Structured Streaming · Mosaic AI · MLflow</p>
+          <p class="tags" data-copy="technical">Delta Lake · Unity Catalog · Lakeflow Jobs · Structured Streaming · Mosaic AI Agent Framework · Agent Bricks · MLflow</p>
           <a class="link-arrow" href="https://partners.databricks.com/s/directory/listing?partner=000gC2HQ5D18cl0Hm5055802" target="_blank" rel="noopener">See us in the partner directory →</a>
         </article>
         <article class="platform">
-          <div class="platform-head"><span class="az"><img src="assets/logos/Microsoft_Azure.svg" alt="" width="36" height="36" loading="lazy">Microsoft Azure</span><span class="badge">Certified engineers</span></div>
+          <div class="platform-head"><span class="az"><img src="assets/logos/Microsoft_Azure.svg" alt="" width="36" height="36" loading="lazy">Microsoft Azure</span><span class="badge">Certified team</span></div>
           <p>Everything around the platform in your Azure cloud: data integration, networking, security and Azure's AI services.</p>
-          <p class="tags" data-copy="technical">Data Factory · Event Hubs · Synapse · Microsoft Fabric · Azure AI Foundry · Private networking</p>
+          <p class="tags" data-copy="technical">Data Factory · Event Hubs · Stream Analytics · Microsoft Fabric · Azure AI Foundry · Azure OpenAI · Private networking</p>
         </article>
       </div>
-      <p class="also" data-copy="technical"><span><b>Also:</b> Snowflake · AWS · dbt · Terraform · Kafka · Azure DevOps · Power BI · Tableau · Docker · Kubernetes · Immuta</span></p>
+      <dl class="stack" data-copy="technical">
+        <div><dt>Microsoft Fabric</dt><dd>OneLake · Lakehouse · Warehouse · Real-Time Intelligence · Fabric data agents · Fabric IQ</dd></div>
+        <div><dt>AI &amp; agents</dt><dd>Microsoft Agent Framework · LangGraph · LangChain · Mosaic AI · MCP · Azure OpenAI · Anthropic Claude · open models on Databricks</dd></div>
+        <div><dt>Streaming</dt><dd>Kafka · Confluent · Debezium · Apache Flink · Event Hubs · Azure Stream Analytics</dd></div>
+        <div><dt>Orchestration &amp; DevOps</dt><dd>Apache Airflow · Lakeflow Jobs · Terraform · Bicep · GitHub Actions · Azure DevOps · Docker · Kubernetes</dd></div>
+        <div><dt>Governance</dt><dd>Unity Catalog · Microsoft Purview · Immuta</dd></div>
+        <div><dt>BI &amp; modelling</dt><dd>Power BI (semantic models, DAX, Direct Lake) · Tableau · dbt</dd></div>
+        <div><dt>Other platforms</dt><dd>Snowflake · AWS · Azure Synapse</dd></div>
+      </dl>
       <p class="certs" data-copy="technical">Team certifications include Microsoft Certified: Azure Data Engineer Associate and Databricks Certified Data Engineer Associate.</p>
     </div>
   </section>
