@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polar Flows · Mockup B · Editorial Light</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#012d75; --blue:#187ef9; --blue-ink:#0a5fd0; --sky:#eaf3ff;
+  --ink:#0c1424; --ink-2:#4a5568; --ink-3:#667085; --rule:#dfe3ea; --paper:#fbfbf9; --white:#fff;
+  --font:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  --container:80rem; --gutter:clamp(1.25rem,4vw,3rem); --nav-h:4.5rem;
+  --s-1:clamp(.82rem,.8rem + .1vw,.88rem); --s0:clamp(1rem,.97rem + .15vw,1.075rem);
+  --s1:clamp(1.2rem,1.1rem + .45vw,1.45rem); --s2:clamp(1.6rem,1.3rem + 1.2vw,2.3rem);
+  --s3:clamp(2.1rem,1.5rem + 2.4vw,3.6rem); --s4:clamp(2.8rem,1.6rem + 5vw,6rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--nav-h) + 1rem);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:var(--font);font-size:var(--s0);line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.03em;line-height:1.02}
+p{margin:0}
+.container{width:min(100% - 2*var(--gutter),var(--container));margin-inline:auto}
+.label{font-family:var(--mono);font-size:var(--s-1);color:var(--ink-3);letter-spacing:.02em}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.link-arrow{display:inline-flex;gap:.5rem;align-items:center;font-weight:600;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:.15rem}
+.link-arrow:hover{color:var(--blue-ink)}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto;z-index:40;height:var(--nav-h);transition:background .3s,box-shadow .3s}
+.logo-docked .nav{background:rgb(251 251 249 / .88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--rule)}
+.nav .container{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo-slot{width:140px;height:38px;display:block}
+.logo-slot img{width:100%;height:auto}
+.js-logo .logo-slot img,.js-logo [data-logo-start]{visibility:hidden}
+.logo-fly{height:auto;position:fixed;top:0;left:0;z-index:50;transform-origin:0 0;will-change:transform;pointer-events:none}
+.nav-links{display:none;list-style:none;margin:0;padding:0;gap:2rem;font-size:.95rem}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover{color:var(--ink)}
+.nav-links .cta{color:var(--ink);font-weight:600}
+.menu summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.menu summary::-webkit-details-marker{display:none}
+.menu[open] nav{position:fixed;inset:var(--nav-h) 0 auto;background:var(--paper);padding:.5rem var(--gutter) 1.5rem;border-bottom:1px solid var(--rule)}
+.menu nav a{display:block;padding:.9rem 0;border-bottom:1px solid var(--rule);text-decoration:none;font-size:1.15rem}
+@media (min-width:56rem){.nav-links{display:flex}.menu{display:none}}
+
+/* Hero */
+.hero{padding:calc(var(--nav-h) + clamp(2rem,6vw,4rem)) 0 clamp(3rem,6vw,5rem)}
+.hero-logo{width:min(360px,64vw);margin-bottom:clamp(2.5rem,6vw,4.5rem)}
+.hero h1{font-size:var(--s4);max-width:13ch;text-wrap:balance}
+.hero-row{display:grid;gap:2rem;margin-top:clamp(2rem,4vw,3rem);padding-top:1.5rem;border-top:1px solid var(--ink)}
+@media (min-width:56rem){.hero-row{grid-template-columns:1fr 1fr 1fr;gap:3rem}}
+.hero-row p{color:var(--ink-2);font-size:var(--s1);line-height:1.45}
+.hero-row .facts{display:grid;gap:.35rem;font-family:var(--mono);font-size:var(--s-1);color:var(--ink-2)}
+.hero-row .facts b{color:var(--ink);font-weight:500}
+.hero-row .go{align-self:end}
+@media (min-width:56rem){.hero-row .go{justify-self:end}}
+
+/* Photo band */
+.band{position:relative;margin-inline:auto;width:min(100% - 2*var(--gutter),var(--container));aspect-ratio:21/9;border-radius:4px;overflow:hidden;background:#0b1530}
+@media (max-width:40rem){.band{aspect-ratio:4/3}}
+.band img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.band figcaption{position:absolute;left:1rem;bottom:1rem;font-family:var(--mono);font-size:.78rem;color:rgb(255 255 255 / .8);background:rgb(0 0 0 / .35);padding:.3rem .6rem;border-radius:3px}
+
+section{padding-block:clamp(4.5rem,10vw,8.5rem)}
+.sec-top{display:grid;gap:1rem 3rem;margin-bottom:clamp(2.5rem,5vw,4.5rem)}
+@media (min-width:56rem){.sec-top{grid-template-columns:14rem 1fr}}
+.sec-top h2{font-size:var(--s3);max-width:18ch;text-wrap:balance}
+.sec-top p.intro{grid-column:2;color:var(--ink-2);font-size:var(--s1);max-width:50ch;line-height:1.45}
+@media (max-width:55.99rem){.sec-top p.intro{grid-column:1}}
+
+/* Intro statement */
+.statement{font-size:var(--s2);line-height:1.25;letter-spacing:-.02em;max-width:30ch;font-weight:500;text-wrap:pretty}
+.statement span{color:var(--ink-3)}
+.partners{display:flex;flex-wrap:wrap;gap:1rem 3rem;align-items:center;margin-top:clamp(3rem,6vw,4.5rem);padding-top:1.5rem;border-top:1px solid var(--rule)}
+.partners img{height:30px;width:auto}
+.partners .label{margin-right:auto}
+
+/* Services as an index */
+.index-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.index-list li{display:grid;gap:.5rem 2rem;padding:1.75rem 0;border-bottom:1px solid var(--rule);grid-template-columns:3rem 1fr}
+@media (min-width:56rem){.index-list li{grid-template-columns:14rem 1fr 1fr;align-items:baseline;padding:2.2rem 0}}
+.index-list .n{font-family:var(--mono);font-size:var(--s-1);color:var(--ink-3)}
+.index-list h3{font-size:var(--s2);font-weight:550}
+.index-list p{color:var(--ink-2);grid-column:2}
+@media (min-width:56rem){.index-list p{grid-column:3}}
+.index-list .tags{grid-column:2;font-family:var(--mono);font-size:.8rem;color:var(--blue-ink);margin-top:.4rem}
+@media (min-width:56rem){.index-list .tags{grid-column:3;margin-top:0}}
+.index-list li.featured h3::after{content:"New";font-family:var(--mono);font-size:.7rem;letter-spacing:0;vertical-align:super;margin-left:.5rem;color:var(--blue-ink)}
+
+/* Expertise */
+.dark{background:#0a1226;color:#fff}
+.dark .label{color:rgb(255 255 255 / .5)}
+.dark .sec-top p.intro{color:rgb(255 255 255 / .7)}
+.core{display:grid;gap:1px;background:rgb(255 255 255 / .12);border:1px solid rgb(255 255 255 / .12)}
+@media (min-width:56rem){.core{grid-template-columns:1fr 1fr}}
+.core > div{background:#0a1226;padding:clamp(1.5rem,4vw,2.75rem);display:grid;gap:1rem;align-content:start}
+.core img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:6px;padding:.4rem}
+.core h3{font-size:var(--s2);font-weight:550}
+.core p{color:rgb(255 255 255 / .7)}
+.also{margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-family:var(--mono);font-size:var(--s-1);color:rgb(255 255 255 / .7)}
+.also b{color:#fff;font-weight:500;margin-right:.5rem}
+
+/* Team */
+.team{display:grid;gap:2.5rem 1.5rem;grid-template-columns:repeat(2,1fr)}
+@media (min-width:48rem){.team{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:72rem){.team{grid-template-columns:repeat(5,1fr)}}
+.team figure{margin:0}
+.team .ph{aspect-ratio:3/4;overflow:hidden;border-radius:3px;background:#e9ecf1}
+.team img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.team figcaption{padding-top:.9rem;border-top:0;display:grid;gap:.1rem}
+.team b{font-weight:600}
+.team span{color:var(--ink-2);font-size:.92rem}
+.team a{font-size:.88rem;color:var(--blue-ink);text-decoration:none;margin-top:.35rem}
+
+/* Contact */
+.contact{border-top:1px solid var(--ink)}
+.contact-grid{display:grid;gap:2.5rem}
+@media (min-width:56rem){.contact-grid{grid-template-columns:1.3fr 1fr;align-items:end}}
+.contact h2{font-size:var(--s4);max-width:11ch}
+.contact dl{margin:0;display:grid;gap:0}
+.contact dl div{display:grid;grid-template-columns:7rem 1fr;padding:1rem 0;border-bottom:1px solid var(--rule)}
+.contact dt{font-family:var(--mono);font-size:var(--s-1);color:var(--ink-3)}
+.contact dd{margin:0;font-weight:500}
+.contact dd a{text-decoration:none}.contact dd a:hover{color:var(--blue-ink)}
+footer{padding:2rem 0 3rem;font-size:var(--s-1);color:var(--ink-3)}
+footer .container{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="container">
+    <a href="#top" class="logo-slot" data-logo-slot aria-label="Polar Flows home"><img src="../assets/logo_v1.png" alt="Polar Flows" width="140" height="38"></a>
+    <ul class="nav-links"><li><a href="#services">Services</a></li><li><a href="#expertise">Expertise</a></li><li><a href="#team">Team</a></li><li><a class="cta" href="#contact">Contact →</a></li></ul>
+    <details class="menu"><summary>Menu</summary><nav aria-label="Mobile"><a href="#services">Services</a><a href="#expertise">Expertise</a><a href="#team">Team</a><a href="#contact">Contact</a></nav></details>
+  </div>
+</header>
+<main id="top">
+  <section class="hero" style="padding-bottom:clamp(3rem,6vw,5rem)">
+    <div class="container">
+      <img class="hero-logo" data-logo-start src="../assets/logo_v1.png" alt="Polar Flows" width="360" height="98">
+      <h1>Data platforms and AI agents that hold up in production.</h1>
+      <div class="hero-row">
+        <p>Senior data engineers and architects in Stockholm, specialised in Azure and Databricks.</p>
+        <div class="facts"><span><b>Official</b> Databricks partner</span><span><b>Certified</b> Azure &amp; Databricks engineers</span><span><b>Platform-agnostic</b> by design</span></div>
+        <a class="link-arrow go" href="#contact">Contact us →</a>
+      </div>
+    </div>
+  </section>
+  <figure class="band" style="margin-top:0;margin-bottom:0"><img src="../assets/Stockholm_modif.webp" alt="Stockholm skyline at dusk with a network of connected points" width="1024" height="569"><figcaption>Stockholm, 59.33° N</figcaption></figure>
+
+  <section id="about">
+    <div class="container">
+      <p class="statement">We are a small team of data architects and engineers. <span>We design, build and run the platforms that analytics and AI depend on, and we stay hands-on from architecture to production.</span></p>
+      <div class="partners"><span class="label">Partners &amp; platforms</span><img src="../assets/logos/databricks-symbol-color.svg" alt="Databricks"><img src="../assets/logos/Microsoft_Azure.svg" alt="Microsoft Azure"><img src="../assets/logos/dbt-bit-standalone.png" alt="dbt"><img src="../assets/logos/terraformio-icon.svg" alt="Terraform"></div>
+    </div>
+  </section>
+
+  <section id="services" style="padding-top:0">
+    <div class="container">
+      <div class="sec-top"><span class="label">01 / Services</span><h2>What we do</h2><p class="intro">Placeholder copy for the content phase. Services are laid out as an editorial index, not a card grid.</p></div>
+      <ol class="index-list">
+        <li class="featured"><span class="n">01</span><h3>AI agents &amp; GenAI</h3><p>Retrieval, tool-using agents and evaluation on governed data, so answers are traceable and access is controlled.</p><span class="tags">RAG · Agents · MCP · Evaluation · Mosaic AI</span></li>
+        <li><span class="n">02</span><h3>Lakehouse platforms</h3><p>Medallion architecture on Databricks and Delta Lake, designed for scale and cost.</p><span class="tags">Databricks · Delta Lake · dbt</span></li>
+        <li><span class="n">03</span><h3>Governance &amp; security</h3><p>Unity Catalog, lineage, access control and GDPR/DORA-ready frameworks.</p><span class="tags">Unity Catalog · GDPR · Networking</span></li>
+        <li><span class="n">04</span><h3>Ingestion &amp; streaming</h3><p>CDC and real-time pipelines from operational systems into the lakehouse.</p><span class="tags">Kafka · Event Hubs · Data Factory</span></li>
+        <li><span class="n">05</span><h3>DataOps &amp; MLOps</h3><p>CI/CD, infrastructure as code and model operations your team can maintain.</p><span class="tags">Terraform · Azure DevOps · Asset Bundles</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="expertise" class="dark">
+    <div class="container">
+      <div class="sec-top"><span class="label">02 / Expertise</span><h2>Two platforms, in depth</h2><p class="intro">Placeholder copy. Azure and Databricks are the core; the rest is support, kept deliberately small.</p></div>
+      <div class="core">
+        <div><img src="../assets/logos/databricks-symbol-color.svg" alt=""><h3>Databricks</h3><p>Official partner. Lakehouse architecture, Unity Catalog, Delta Live Tables, Mosaic AI.</p></div>
+        <div><img src="../assets/logos/Microsoft_Azure.svg" alt=""><h3>Microsoft Azure</h3><p>Data Factory, Event Hubs, Synapse, Fabric, networking and security.</p></div>
+      </div>
+      <p class="also"><b>Also</b><span>dbt</span><span>Terraform</span><span>Kafka</span><span>Power BI</span><span>Snowflake</span><span>AWS</span></p>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="container">
+      <div class="sec-top"><span class="label">03 / Team</span><h2>The people you'll work with</h2></div>
+      <div class="team">
+        <figure><div class="ph"><img src="../assets/team/mert.jpg" alt="Mert Canat" loading="lazy"></div><figcaption><b>Mert Canat</b><span>Data Architect</span><a href="#">LinkedIn →</a></figcaption></figure>
+        <figure><div class="ph"><img src="../assets/team/umut.jpg" alt="Umut Tekakca" loading="lazy"></div><figcaption><b>Umut Tekakca</b><span>Data &amp; AI Solution Architect</span><a href="#">LinkedIn →</a></figcaption></figure>
+        <figure><div class="ph"><img src="../assets/team/daniel.jpg" alt="Daniel Sjöholm" loading="lazy"></div><figcaption><b>Daniel Sjöholm</b><span>Data Engineer</span><a href="#">LinkedIn →</a></figcaption></figure>
+        <figure><div class="ph"><img src="../assets/team/linggar.jpg" alt="Linggar Pangestu" loading="lazy"></div><figcaption><b>Linggar Pangestu</b><span>Data Engineer</span><a href="#">LinkedIn →</a></figcaption></figure>
+        <figure><div class="ph"><img src="../assets/team/george.jpg" alt="George Maalouf" loading="lazy"></div><figcaption><b>George Maalouf</b><span>Migration &amp; QA Specialist</span><a href="#">LinkedIn →</a></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container contact-grid">
+      <h2>Let's talk.</h2>
+      <dl>
+        <div><dt>Email</dt><dd><a href="#">info@polarflows.com</a></dd></div>
+        <div><dt>Phone</dt><dd><a href="#">+46 76 592 36 25</a></dd></div>
+        <div><dt>Office</dt><dd>Svarvargatan 17, 112 49 Stockholm</dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="#">Polar Flows</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+<footer><div class="container"><span>© <script>document.write(new Date().getFullYear())</script> Polar Flows AB</span><span><a href="#">Privacy policy</a></span></div></footer>
+<script src="../assets/logo-flight.js"></script>
+</body>
+</html>
