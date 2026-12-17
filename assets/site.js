@@ -123,37 +123,89 @@
   }
 
   // ---------- Language ----------
-  // The switch links to the same page in the other language. On the home page the open section (#team, ...)
-  // carries over, since both languages use the same section ids.
-  const switcher = document.querySelector('a[data-lang-switch]');
-  if (switcher) {
-    switcher.addEventListener('click', () => {
-      try { localStorage.setItem('pf-lang', switcher.hreflang); } catch { /* private mode */ }
-      if (location.hash && !switcher.hash && document.querySelector('[data-logo-slot]')) switcher.hash = location.hash;
+  // The switch links to the same page in another language. Both languages come from the same templates, so
+  // their pages have the same structure: the reader's spot is saved as "block N of the page, this far into it"
+  // and restored on the other page, so the switch doesn't jump to the top. Without JS the link still works.
+  const POS_KEY = 'pf-lang-pos';
+  const blocks = () => [...document.querySelectorAll('main :is(h1,h2,h3,h4,p,li,dt,dd,figure,img,label,summary,.node,.guard)')];
+  const navBottom = () => document.querySelector('.nav')?.getBoundingClientRect().bottom || 0;
+  const remember = (value) => { try { localStorage.setItem('pf-lang', value); } catch { /* private mode */ } };
+  const savePosition = (link) => {
+    if (window.scrollY < 1) return; // at the top: the new page opens at the top anyway
+    const line = navBottom();
+    const all = blocks();
+    let best = -1;
+    let bestHeight = Infinity;
+    all.forEach((el, i) => {
+      if (el.closest('.is-off')) return; // inactive tab panel
+      const r = el.getBoundingClientRect();
+      if (!r.height) return;
+      if (r.top <= line && r.bottom > line && r.height < bestHeight) { best = i; bestHeight = r.height; } // innermost block at the line
     });
-    // A visitor whose browser prefers the other language (and who hasn't chosen a language here yet) gets a small,
-    // dismissible pointer to it. Never an automatic redirect: people and search engines can always open either page.
-    const alt = T.alt;
-    let chosen = null;
-    try { chosen = localStorage.getItem('pf-lang'); } catch { /* private mode */ }
-    const prefers = (navigator.languages || [navigator.language || '']).slice(0, 1).some((l) => l.toLowerCase().startsWith(alt?.lang || '-'));
-    if (alt && prefers && !chosen) {
-      const box = document.createElement('div');
-      box.className = 'lang-hint';
-      box.lang = alt.lang;
-      box.setAttribute('role', 'region');
-      box.setAttribute('aria-label', alt.text);
-      const p = document.createElement('p');
-      const a = document.createElement('a');
-      a.href = switcher.href; a.hreflang = alt.lang; a.textContent = alt.link;
-      p.append(alt.text, ' ', a);
-      const close = document.createElement('button');
-      close.type = 'button'; close.textContent = '×'; close.setAttribute('aria-label', alt.close);
-      const remember = (value) => { try { localStorage.setItem('pf-lang', value); } catch { /* ignore */ } };
-      a.addEventListener('click', () => remember(alt.lang));
-      close.addEventListener('click', () => { remember(document.documentElement.lang); box.remove(); });
-      box.append(p, close);
-      document.body.append(box);
-    }
+    if (best < 0) best = all.findIndex((el) => !el.closest('.is-off') && el.getBoundingClientRect().top > line);
+    if (best < 0) return;
+    const r = all[best].getBoundingClientRect();
+    const tab = document.querySelector('[role="tab"][aria-selected="true"]');
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    try {
+      sessionStorage.setItem(POS_KEY, JSON.stringify({
+        to: new URL(link.href, location.href).pathname, i: best, off: line - r.top, h: r.height,
+        tab: tab ? tabs.indexOf(tab) : -1, at: Date.now(),
+      }));
+    } catch { /* private mode */ }
+  };
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[data-lang-switch]');
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; // new tab: nothing to restore
+    remember(link.hreflang);
+    savePosition(link);
+  });
+
+  // Arriving from the switch: open the same tab and scroll to the same spot.
+  let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(POS_KEY) || 'null'); sessionStorage.removeItem(POS_KEY); } catch { /* ignore */ }
+  if (saved && saved.to === location.pathname && Date.now() - saved.at < 15000 && !location.hash) {
+    if (saved.tab >= 0) document.querySelectorAll('[role="tab"]')[saved.tab]?.click();
+    let userMoved = false;
+    const stop = () => { userMoved = true; };
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach((ev) => window.addEventListener(ev, stop, { once: true, passive: true }));
+    const restore = () => {
+      if (userMoved) return;
+      const el = blocks()[saved.i];
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      // Inside the block: same fraction of it (the other language's text can be longer). Above it: same gap.
+      const off = saved.off >= 0 && saved.off < saved.h ? (saved.off / saved.h) * r.height : saved.off;
+      window.scrollTo({ top: window.scrollY + r.top + off - navBottom(), behavior: 'instant' });
+    };
+    restore();
+    if (document.fonts) document.fonts.ready.then(restore); // web fonts can change line breaks
+    window.addEventListener('load', restore, { once: true });
+  }
+
+  // A visitor whose browser prefers another of our languages (and who hasn't chosen a language here yet) gets
+  // a small, dismissible pointer to it. Never an automatic redirect: people and search engines can always
+  // open every version.
+  let chosen = null;
+  try { chosen = localStorage.getItem('pf-lang'); } catch { /* private mode */ }
+  const first = ((navigator.languages || [navigator.language || ''])[0] || '').toLowerCase();
+  const alt = (T.alts || []).find((x) => first.startsWith(x.lang));
+  const target = alt && document.querySelector(`a[data-lang-switch][hreflang="${alt.lang}"]`);
+  if (target && !chosen) {
+    const box = document.createElement('div');
+    box.className = 'lang-hint';
+    box.lang = alt.lang;
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', alt.text);
+    const p = document.createElement('p');
+    const a = document.createElement('a');
+    a.href = target.href; a.hreflang = alt.lang; a.textContent = alt.link;
+    a.setAttribute('data-lang-switch', '');
+    p.append(alt.text, ' ', a);
+    const close = document.createElement('button');
+    close.type = 'button'; close.textContent = '×'; close.setAttribute('aria-label', alt.close);
+    close.addEventListener('click', () => { remember(document.documentElement.lang); box.remove(); });
+    box.append(p, close);
+    document.body.append(box);
   }
 })();
